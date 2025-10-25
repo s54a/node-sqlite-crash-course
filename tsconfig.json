@@ -1,0 +1,20 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "outDir": "dist",
+    "skipLibCheck": true
+  },
+  "include": [
+    "*.ts",
+    "db/**/*.ts",
+    "models/**/*.ts",
+    "controllers/**/*.ts",
+    "routes/**/*.ts"
+  ],
+  "exclude": ["node_modules"]
+}
