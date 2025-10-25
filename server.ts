@@ -1,5 +1,6 @@
 import express from "express";
-import userRoutes from "./routes/userRoutes.js";
+import chalk from "chalk";
+import userRoutes from "./backend/routes/userRoutes";
 
 const app = express();
 app.use(express.json());
@@ -12,6 +13,8 @@ app.get("/", (req, res) => {
 });
 
 const PORT = 3000;
-app.listen(PORT, () =>
-  console.log(`Server running at http://localhost:${PORT}`)
-);
+app.listen(PORT, () => {
+  console.log(
+    chalk.green.bold(`✅ Server running at http://localhost:${PORT}`)
+  );
+});

@@ -1,27 +1,47 @@
-import db from "../db/database.js";
+import { db } from "../db/database";
 
-export function getAllUsers() {
-  return db.prepare("SELECT * FROM users").all();
+export interface IUser {
+  id?: number | bigint | string | null;
+  name: string;
+  email: string;
 }
 
-export function getUserById(id) {
-  return db.prepare("SELECT * FROM users WHERE id = ?").get(id);
+export function getAllUsers(): IUser[] {
+  const rows = db.prepare("SELECT * FROM users").all() as any[];
+  return rows.map((r) => ({ id: Number(r.id), name: r.name, email: r.email }));
 }
 
-export function createUser(name, email) {
-  const stmt = db.prepare("INSERT INTO users (name, email) VALUES (?, ?)");
-  const info = stmt.run(name, email);
-  return { id: info.lastInsertRowid, name, email };
+export function getUserById(id: number): IUser | null {
+  const row = db.prepare("SELECT * FROM users WHERE id = ?").get(id) as
+    | IUser
+    | undefined;
+  return row ?? null;
 }
 
-export function updateUser(id, name, email) {
-  const stmt = db.prepare("UPDATE users SET name = ?, email = ? WHERE id = ?");
-  stmt.run(name, email, id);
-  return getUserById(id);
+export function createUser(user: { name: string; email: string }): IUser {
+  const info = db
+    .prepare("INSERT INTO users (name, email) VALUES (?, ?)")
+    .run(user.name, user.email);
+  return { id: info.lastInsertRowid, ...user };
 }
 
-export function deleteUser(id) {
-  const stmt = db.prepare("DELETE FROM users WHERE id = ?");
-  stmt.run(id);
-  return { message: "User deleted" };
+export function updateUser(
+  id: number,
+  user: { name: string; email: string }
+): IUser | null {
+  const exists = getUserById(id);
+  if (!exists) return null;
+  db.prepare("UPDATE users SET name = ?, email = ? WHERE id = ?").run(
+    user.name,
+    user.email,
+    id
+  );
+  return { id, ...user };
+}
+
+export function deleteUser(id: number): boolean {
+  const exists = getUserById(id);
+  if (!exists) return false;
+  db.prepare("DELETE FROM users WHERE id = ?").run(id);
+  return true;
 }

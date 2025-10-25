@@ -1,15 +1,15 @@
-import express from "express";
+import express, { type Router } from "express";
 import {
   getUsers,
   getUser,
-  createUser,
-  updateUser,
-  deleteUser,
-} from "../controllers/userController.js";
+  addUser,
+  editUser,
+  removeUser,
+} from "../controllers/userController";
 
-const router = express.Router();
+const router: Router = express.Router();
 
-router.route("/").get(getUsers).post(createUser);
-router.route("/:id").get(getUser).put(updateUser).delete(deleteUser);
+router.route("/").get(getUsers).post(addUser);
+router.route("/:id").get(getUser).put(editUser).delete(removeUser);
 
 export default router;

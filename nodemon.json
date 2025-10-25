@@ -1,0 +1,6 @@
+{
+  "watch": ["backend", "server.ts"],
+  "ext": "ts, html, css, json",
+  "ignore": ["dist", "node_modules"],
+  "exec": "ts-node server.ts"
+}
