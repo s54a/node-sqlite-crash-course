@@ -5,7 +5,7 @@ import {
   createUser,
   updateUser,
   deleteUser,
-} from "../models/userModel";
+} from "../models/userModel.js";
 
 export function getUsers(req: Request, res: Response) {
   res.json(getAllUsers());

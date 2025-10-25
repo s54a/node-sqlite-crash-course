@@ -1,6 +1,6 @@
 import express from "express";
 import chalk from "chalk";
-import userRoutes from "./backend/routes/userRoutes";
+import userRoutes from "./backend/routes/userRoutes.js";
 
 const app = express();
 app.use(express.json());

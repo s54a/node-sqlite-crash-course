@@ -5,7 +5,7 @@ import {
   addUser,
   editUser,
   removeUser,
-} from "../controllers/userController";
+} from "../controllers/userController.js";
 
 const router: Router = express.Router();
 
