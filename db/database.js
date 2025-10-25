@@ -1,19 +1,17 @@
-import sqlite3 from "node:sqlite";
-import { open } from "node:sqlite";
-import { join } from "node:path";
+import { DatabaseSync } from "node:sqlite";
 import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = new URL(".", import.meta.url).pathname;
+const __dirname = dirname(__filename);
 
-// Open a SQLite database file
-const db = await open({
-  filename: join(__dirname, "data.db"),
-  driver: sqlite3.Database,
-});
+const dbPath = join(__dirname, "data.db"); // safe Windows path
+// console.log("DB path:", dbPath);
+
+const db = new DatabaseSync(join(__dirname, "data.db"));
 
 // Create table if not exists
-await db.exec(`
+db.exec(`
   CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     name TEXT NOT NULL,
