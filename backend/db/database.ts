@@ -8,7 +8,7 @@ const __dirname = dirname(__filename);
 const dbPath = join(__dirname, "data.db");
 
 export const db = new DatabaseSync(dbPath);
-console.log("DB path:", dbPath);
+// console.log("DB path:", dbPath);
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS users (
